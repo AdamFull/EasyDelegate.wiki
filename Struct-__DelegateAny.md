@@ -146,3 +146,63 @@ Tries to cast std::any to the required delegate.
 template <_Enumerator >
 struct EasyDelegate::__DelegateAny::__DelegateType;
 ```
+
+-------------------------------------------------
+
+# Example
+
+
+
+
+
+```cpp
+User defined enumerator
+enum class EEnumerator
+{
+    EIntDelegate,
+    EBoolDelegate
+};
+
+DeclareDelegateFuncRuntime(EEnumerator, EEnumerator::EIntDelegate, int(int, int, bool))
+DeclareDelegateFuncRuntime(EEnumerator, EEnumerator::EBoolDelegate, bool(bool, bool))
+
+int foo(int x, int y, bool ts)
+{
+    return ts ? x : y;
+}
+
+class Foo
+{
+public:
+    bool foo(bool ts, bool fs)
+    {
+        return ts && fs;
+    }
+};
+
+int main()
+{
+    TDelegateAny<EEnumerator> _delegates;                                          //Linker structure
+
+    _delegates.CreateLink<EEnumerator::EIntDelegate>(&foo);              //Creating link to structure
+    auto iresult = _delegates.Call<EEnumerator::EIntDelegate>(50, -50, false);       //Calling function
+    _delegates.BreakLink<EEnumerator::EIntDelegate>();
+
+    Foo boo;
+    _delegates.CreateLink<EEnumerator::EBoolDelegate>(&boo, &Foo::foo);        //Same with classes
+    auto bresult = _delegates.Call<EEnumerator::EBoolDelegate>(true, true);
+    _delegates.BreakLink<EEnumerator::EBoolDelegate>();
+
+    _delegates.CreateLink<EEnumerator::EBoolDelegate>([&](bool b, bool n)
+    {
+        return boo.foo(b, n) || b;
+    });
+
+    auto lresult = _delegates.Call<EEnumerator::EBoolDelegate>(true, false);
+    _delegates.BreakLink<EEnumerator::EBoolDelegate>();
+
+    std::cout << lresult << std::endl;
+
+    return 0;
+}
+```
