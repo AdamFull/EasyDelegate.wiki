@@ -137,6 +137,9 @@ inline operator bool()
 
 
 ```cpp
+
+#include "EasyDelegate.hpp"
+
 using namespace EasyDelegate;
 
 int foo(int x, int y, bool ts)
