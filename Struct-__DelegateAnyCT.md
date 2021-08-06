@@ -109,8 +109,8 @@ enum class EEnumerator
     EBoolDelegate
 };
 
-DeclareDelegateFuncCompileTime(EEnumerator, EEnumerator::EIntDelegate, int(int, int, bool))
-DeclareDelegateFuncCompileTime(EEnumerator, EEnumerator::EBoolDelegate, bool(bool, bool))
+DeclareDelegateFuncRuntime(EEnumerator, EEnumerator::EIntDelegate, int(int, int, bool))
+DeclareDelegateFuncRuntime(EEnumerator, EEnumerator::EBoolDelegate, bool(bool, bool))
 
 int foo(int x, int y, bool ts)
 {
@@ -128,7 +128,7 @@ public:
 
 int main()
 {
-    TDelegateAnyCT<EEnumerator> _delegates;                                          //Linker structure
+    TDelegateAny<EEnumerator> _delegates;                                          //Linker structure
 
     _delegates.CreateLink<EEnumerator::EIntDelegate>(&foo);              //Creating link to structure
     auto iresult = _delegates.Call<EEnumerator::EIntDelegate>(50, -50, false);       //Calling function
