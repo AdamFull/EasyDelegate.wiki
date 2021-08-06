@@ -99,12 +99,10 @@ Helps to call a delegate by its ID.
 
 
 
-compile-time any delegate
-
 
 
 ```cpp
-
+User defined enumerator
 enum class EEnumerator
 {
     EIntDelegate,
