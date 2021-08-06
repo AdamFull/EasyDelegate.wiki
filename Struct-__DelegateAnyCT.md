@@ -3,7 +3,7 @@
 
 
 
-Implementation of global compile-time delegates. Not working for now.  [More...](#detailed-description)
+Implementation of global compile-time delegates. Not working for now.
 
 
 `#include <EasyDelegateAnyCTImpl.hpp>`
