@@ -223,6 +223,9 @@ Illegal in any c++ standart.
 
 
 ```cpp
+
+#include "EasyDelegate.hpp"
+
 using namespace EasyDelegate;
 
 enum class EEnumerator
