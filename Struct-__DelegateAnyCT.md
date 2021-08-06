@@ -102,7 +102,12 @@ Helps to call a delegate by its ID.
 
 
 ```cpp
-User defined enumerator
+
+
+#include "EasyDelegate.hpp"
+
+using namespace EasyDelegate;
+
 enum class EEnumerator
 {
     EIntDelegate,
