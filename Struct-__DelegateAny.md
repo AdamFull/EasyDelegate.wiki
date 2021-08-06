@@ -159,6 +159,8 @@ struct EasyDelegate::__DelegateAny::__DelegateType;
 
 #include "EasyDelegate.hpp"
 
+using namespace EasyDelegate;
+
 enum class EEnumerator
 {
     EIntDelegate,
