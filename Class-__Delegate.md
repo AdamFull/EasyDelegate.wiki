@@ -3,7 +3,7 @@
 
 
 
-Implementation of a simple delegate based on the std::function functionality from the c++ standard library. Allows you to implement a functional object of a class method or a static function for further invocation.  [More...](#detailed-description)
+Implementation of a simple delegate based on the std::function functionality from the c++ standard library. Allows you to implement a functional object of a class method or a static function for further invocation.
 
 
 `#include <EasyDelegateImpl.hpp>`
