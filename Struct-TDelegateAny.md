@@ -1,10 +1,6 @@
 # EasyDelegate::__DelegateAny
 
 
-
- [More...](#detailed-description)
-
-
 `#include <EasyDelegateAnyImpl.hpp>`
 
 ## Public Classes
@@ -139,3 +135,14 @@ Tries to cast std::any to the required delegate.
 
   * **CastType** Type to be reduced to 
   * **T** Output object type 
+
+------------------------------------------------
+
+# EasyDelegate::__DelegateAny::__DelegateType
+
+## Detailed Description
+
+```cpp
+template <_Enumerator >
+struct EasyDelegate::__DelegateAny::__DelegateType;
+```
