@@ -1,33 +1,32 @@
 # EasyDelegate::__DelegateAny
 
 
+
+A container for creating delegates at the program execution stage. Allows you to add delegates with any signature, and make their further call. At the moment, it cannot be used together with TDelegateAnyCT and vice versa. 
+
+
 `#include <EasyDelegateAnyImpl.hpp>`
-
-## Public Classes
-
-|                | Name           |
-| -------------- | -------------- |
-| struct | **[__DelegateType](Classes/struct_easy_delegate_1_1_____delegate_any_1_1_____delegate_type.md)**  |
 
 ## Public Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| template <_Enumerator eEnum,class _LabbdaFunction \> <br>void | **[attach](Classes/struct_easy_delegate_1_1_____delegate_any.md#function-attach)**(_LabbdaFunction && lfunc)<br>Attaches the passed method to the user defined enumeration key.  |
-| template <_Enumerator eEnum,class ... Args\> <br>constexpr void | **[attach](Classes/struct_easy_delegate_1_1_____delegate_any.md#function-attach)**(Args &&... args)<br>Attaches the passed method to the user defined enumeration key.  |
-| template <_Enumerator eEnum\> <br>constexpr void | **[detach](Classes/struct_easy_delegate_1_1_____delegate_any.md#function-detach)**()<br>Detaching delegate.  |
-| template <_Enumerator eEnum\> <br>auto | **[_GetDelegateF](Classes/struct_easy_delegate_1_1_____delegate_any.md#function-_getdelegatef)**()<br>Commits a cast from std::any to the required delegate and returns a reference to it.  |
-| template <class _CastType ,class _T \> <br>bool | **[GetDelegate](Classes/struct_easy_delegate_1_1_____delegate_any.md#function-getdelegate)**(const _Enumerator & eEnum, _T * out)<br>Tries to cast std::any to the required delegate.  |
+| template <_Enumerator eBase\> <br>void | **[attach](Classes/struct_easy_delegate_1_1_____delegate_any.md#function-attach)**([__Delegate](Classes/class_easy_delegate_1_1_____delegate.md)< typename [__DelegateTypeStore](Classes/struct_easy_delegate_1_1_____delegate_type_store.md)< [TakeStoreKey](Namespaces/namespace_easy_delegate.md#function-takestorekey)< _Enumerator >(eBase)>::signature > && _delegate)<br>Attaching existing delegate if signature is same.  |
+| template <_Enumerator eBase,class _LabbdaFunction \> <br>void | **[attach](Classes/struct_easy_delegate_1_1_____delegate_any.md#function-attach)**(_LabbdaFunction && lfunc)<br>Attaches the passed method to the user defined enumeration key.  |
+| template <_Enumerator eBase,class ... Args\> <br>void | **[attach](Classes/struct_easy_delegate_1_1_____delegate_any.md#function-attach)**(Args &&... args)<br>Attaches the passed method to the user defined enumeration key.  |
+| template <_Enumerator eBase\> <br>void | **[detach](Classes/struct_easy_delegate_1_1_____delegate_any.md#function-detach)**()<br>Detaching delegate.  |
+| template <_Enumerator eBase,class ... Args\> <br>void | **[execute](Classes/struct_easy_delegate_1_1_____delegate_any.md#function-execute)**(Args &&... args)<br>Executes the delegate for the specified enumerator.  |
+| template <_Enumerator eBase,class... Args\> <br>auto | **[eval](Classes/struct_easy_delegate_1_1_____delegate_any.md#function-eval)**(Args &&... args)<br>Evaluates the delegate on the specified enumerator and returns the value.  |
 
 ## Detailed Description
 
 ```cpp
 template <class _Enumerator ,
-class _Signature ,
 class _Comp >
 struct EasyDelegate::__DelegateAny;
 ```
 
+A container for creating delegates at the program execution stage. Allows you to add delegates with any signature, and make their further call. At the moment, it cannot be used together with TDelegateAnyCT and vice versa. 
 
 **Template Parameters**: 
 
@@ -39,7 +38,28 @@ struct EasyDelegate::__DelegateAny;
 ### function attach
 
 ```cpp
-template <_Enumerator eEnum,
+template <_Enumerator eBase>
+inline void attach(
+    __Delegate< typename __DelegateTypeStore< TakeStoreKey< _Enumerator >(eBase)>::signature > && _delegate
+)
+```
+
+Attaching existing delegate if signature is same. 
+
+**Parameters**: 
+
+  * **_delegate** existing delegate as r-value 
+
+
+**Template Parameters**: 
+
+  * **eBase** User defined enumeration key 
+
+
+### function attach
+
+```cpp
+template <_Enumerator eBase,
 class _LabbdaFunction >
 inline void attach(
     _LabbdaFunction && lfunc
@@ -55,16 +75,16 @@ Attaches the passed method to the user defined enumeration key.
 
 **Template Parameters**: 
 
-  * **eEnum** User defined enumeration key 
+  * **eBase** User defined enumeration key 
   * **LabbdaFunction** Lambda function signature 
 
 
 ### function attach
 
 ```cpp
-template <_Enumerator eEnum,
+template <_Enumerator eBase,
 class ... Args>
-inline constexpr void attach(
+inline void attach(
     Args &&... args
 )
 ```
@@ -78,101 +98,112 @@ Attaches the passed method to the user defined enumeration key.
 
 **Template Parameters**: 
 
-  * **eEnum** User defined enumeration key 
+  * **eBase** User defined enumeration key 
   * **Args** 
 
 
 ### function detach
 
 ```cpp
-template <_Enumerator eEnum>
-inline constexpr void detach()
+template <_Enumerator eBase>
+inline void detach()
 ```
 
 Detaching delegate. 
 
 **Template Parameters**: 
 
-  * **eEnum** User defined enumeration key 
+  * **eBase** User defined enumeration key 
 
 
-### function _GetDelegateF
-
-```cpp
-template <_Enumerator eEnum>
-inline auto _GetDelegateF()
-```
-
-Commits a cast from std::any to the required delegate and returns a reference to it. 
-
-**Template Parameters**: 
-
-  * **eEnum** User defined enumeration key 
-
-
-**Return**: DelegateType<eEnum>::Type 
-
-### function GetDelegate
+### function execute
 
 ```cpp
-template <class _CastType ,
-class _T >
-inline bool GetDelegate(
-    const _Enumerator & eEnum,
-    _T * out
+template <_Enumerator eBase,
+class ... Args>
+inline void execute(
+    Args &&... args
 )
 ```
 
-Tries to cast std::any to the required delegate. 
+Executes the delegate for the specified enumerator. 
 
 **Parameters**: 
 
-  * **eEnum** 
-  * **out** 
+  * **args** Delegate arguments 
 
 
 **Template Parameters**: 
 
-  * **CastType** Type to be reduced to 
-  * **T** Output object type 
+  * **eEnum** User defined enumeration key 
+  * **Args** Templated std::tuple arguments 
 
-------------------------------------------------
 
-# EasyDelegate::__DelegateAny::__DelegateType
-
-## Detailed Description
+### function eval
 
 ```cpp
-template <_Enumerator >
-struct EasyDelegate::__DelegateAny::__DelegateType;
+template <_Enumerator eBase,
+class... Args>
+inline auto eval(
+    Args &&... args
+)
 ```
 
--------------------------------------------------
+Evaluates the delegate on the specified enumerator and returns the value. 
 
-# Example
+**Parameters**: 
+
+  * **args** Delegate arguments 
+
+
+**Template Parameters**: 
+
+  * **eEnum** User defined enumeration key 
+  * **Args** Templated std::tuple arguments 
+
+
+**Return**: SignatureDesc<_Signature>::return_type auto [eval(Args&&... args)](Classes/struct_easy_delegate_1_1_____delegate_any.md#function-eval)
+
+-------------------------------
+
+
+# AnyExample
 
 
 
 
 
 ```cpp
-
+#include <iostream>
 #include "EasyDelegate.hpp"
 
 using namespace EasyDelegate;
 
+//    An important note. You cannot use TDelegateAny and TDelegateAnyCT at the 
+//    same time due to some technical problems. The same is the case with the 
+//    enumerator. When the problem is resolved, this will be indicated in the update.
+
+//Your enumerator type
 enum class EEnumerator
 {
     EIntDelegate,
-    EBoolDelegate
+    EBoolDelegate,
+    EAnother
 };
 
+//This declarations should be in cpp file
 DeclareDelegateFuncRuntime(EEnumerator, EEnumerator::EIntDelegate, int(int, int, bool))
 DeclareDelegateFuncRuntime(EEnumerator, EEnumerator::EBoolDelegate, bool(bool, bool))
+DeclareDelegateFuncRuntime(EEnumerator, EEnumerator::EAnother, void(int, int))
 
 int foo(int x, int y, bool ts)
 {
     return ts ? x : y;
+}
+
+void boob(int x, int y)
+{
+    std::cout << x + y << std::endl;
 }
 
 class Foo
@@ -186,27 +217,40 @@ public:
 
 int main()
 {
-    TDelegateAny<EEnumerator> _delegates;                                          //Linker structure
+    //Declare any delegate object
+    TDelegateAny<EEnumerator> _delegates;
+    //Attach to static function 
+    _delegates.attach<EEnumerator::EIntDelegate>(&foo);
+    //Call function
+    auto iresult = _delegates.eval<EEnumerator::EIntDelegate>(50, -50, false);
 
-    _delegates.CreateLink<EEnumerator::EIntDelegate>(&foo);              //Creating link to structure
-    auto iresult = _delegates.Call<EEnumerator::EIntDelegate>(50, -50, false);       //Calling function
-    _delegates.BreakLink<EEnumerator::EIntDelegate>();
-
+    //Now with class object (also you can use 'this', if your delegate inside a class)
     Foo boo;
-    _delegates.CreateLink<EEnumerator::EBoolDelegate>(&boo, &Foo::foo);        //Same with classes
-    auto bresult = _delegates.Call<EEnumerator::EBoolDelegate>(true, true);
-    _delegates.BreakLink<EEnumerator::EBoolDelegate>();
+    //Attach class method to delegate container
+    _delegates.attach<EEnumerator::EBoolDelegate>(&boo, &Foo::foo); //Same with classes
+    auto bresult = _delegates.eval<EEnumerator::EBoolDelegate>(true, true);
+    _delegates.detach<EEnumerator::EBoolDelegate>();
 
-    _delegates.CreateLink<EEnumerator::EBoolDelegate>([&](bool b, bool n)
-    {
+    //Attaching existing delegate
+    TDelegate<void(int, int)> AnotherDelegate;
+    AnotherDelegate.attach(&boob);
+
+    _delegates.attach<EEnumerator::EAnother>(std::move(AnotherDelegate));
+
+    _delegates.execute<EEnumerator::EAnother>(1, 2);
+
+    //And lambda functions
+    _delegates.attach<EEnumerator::EBoolDelegate>([&](bool b, bool n)
+    { 
         return boo.foo(b, n) || b;
     });
 
-    auto lresult = _delegates.Call<EEnumerator::EBoolDelegate>(true, false);
-    _delegates.BreakLink<EEnumerator::EBoolDelegate>();
+    auto lresult = _delegates.eval<EEnumerator::EBoolDelegate>(true, false);
+    _delegates.detach<EEnumerator::EBoolDelegate>();
 
     std::cout << lresult << std::endl;
 
     return 0;
 }
 ```
+
