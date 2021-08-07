@@ -27,9 +27,6 @@ The delegate is based on std::function, it performs all the main work. EasyDeleg
     * **struct [__DelegateAnyCT](https://github.com/AdamFull/EasyDelegate/wiki/Struct-__DelegateAnyCT)** <br>Implementation of global compile-time delegates. Not working for now. 
     * **class [__DelegateMulti](https://github.com/AdamFull/EasyDelegate/wiki/Class-__DelegateMulti)** <br>Implementation of the ability to store multiple delegates with the same signature inside a single structure with a user-friendly interface. 
     * **struct [__EnumeratorComp](https://github.com/AdamFull/EasyDelegate/wiki/Struct-__EnumeratorComp)** <br>Default comparator for the installed numerator. 
-    * **struct [__FDelegates](https://github.com/AdamFull/EasyDelegate/wiki/Struct-__FDelegates)** <br>Architectural layer for creating global delega. 
-        * **struct [__DelegateMap](https://github.com/AdamFull/EasyDelegate/wiki/Struct-__FDelegates)** 
-        * **struct [__DelegateType](https://github.com/AdamFull/EasyDelegate/wiki/Struct-__FDelegates)** 
     * **struct [__SignatureDesc](https://github.com/AdamFull/EasyDelegate/wiki/Struct-__SignatureDesc)** <br>A helper template for dividing a signature into a return type and a list of argument types. 
     * **struct [__SignatureDesc< _ReturnType(Args...)>](https://github.com/AdamFull/EasyDelegate/wiki/Struct-__SignatureDesc)** <br>Specialization of the helper template for separating the method signature into a return type and an argument type sheet. 
 
