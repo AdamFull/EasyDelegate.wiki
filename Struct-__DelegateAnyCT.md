@@ -1,9 +1,8 @@
-
 # EasyDelegate::__DelegateAnyCT
 
 
 
-Implementation of global compile-time delegates. Not working for now.
+Implementation of global compile-time delegates. Not working for now. 
 
 
 `#include <EasyDelegateAnyCTImpl.hpp>`
@@ -12,9 +11,11 @@ Implementation of global compile-time delegates. Not working for now.
 
 |                | Name           |
 | -------------- | -------------- |
-| template <_Enumerator eType,class... Args\> <br>void | **[CreateLink](Classes/struct_easy_delegate_1_1_____delegate_any_c_t.md#function-createlink)**(Args &&... args)<br>Creates a connection with the method and the enumerator.  |
-| template <_Enumerator eType\> <br>void | **[BreakLink](Classes/struct_easy_delegate_1_1_____delegate_any_c_t.md#function-breaklink)**()<br>Breaks a connection between the method and the enumerator.  |
-| template <_Enumerator eType,class... Args\> <br>auto | **[Call](Classes/struct_easy_delegate_1_1_____delegate_any_c_t.md#function-call)**(Args &&... args)<br>Helps to call a delegate by its ID.  |
+| template <_Enumerator eBase,class _LabbdaFunction \> <br>void | **[attach](Classes/struct_easy_delegate_1_1_____delegate_any_c_t.md#function-attach)**(_LabbdaFunction && lfunc)<br>Attaches the passed method to the User defined enumeration key.  |
+| template <_Enumerator eBase,class... Args\> <br>void | **[attach](Classes/struct_easy_delegate_1_1_____delegate_any_c_t.md#function-attach)**(Args &&... args)<br>Creates a connection with the method and the enumerator.  |
+| template <_Enumerator eBase\> <br>void | **[detach](Classes/struct_easy_delegate_1_1_____delegate_any_c_t.md#function-detach)**()<br>Breaks a connection between the method and the enumerator.  |
+| template <class ... Args\> <br>void | **[execute](Classes/struct_easy_delegate_1_1_____delegate_any_c_t.md#function-execute)**(Args &&... args)<br>Executes the delegate for the specified enumerator.  |
+| template <_Enumerator eBase,class... Args\> <br>auto | **[eval](Classes/struct_easy_delegate_1_1_____delegate_any_c_t.md#function-eval)**(Args &&... args)<br>Evaluates the delegate on the specified enumerator and returns the value.  |
 
 ## Detailed Description
 
@@ -31,12 +32,35 @@ Implementation of global compile-time delegates. Not working for now.
 
 ## Public Functions Documentation
 
-### function CreateLink
+### function attach
 
 ```cpp
-template <_Enumerator eType,
+template <_Enumerator eBase,
+class _LabbdaFunction >
+static inline void attach(
+    _LabbdaFunction && lfunc
+)
+```
+
+Attaches the passed method to the User defined enumeration key. 
+
+**Parameters**: 
+
+  * **lfunc** 
+
+
+**Template Parameters**: 
+
+  * **eEnum** User defined enumeration key 
+  * **_LabbdaFunction** Lambda object 
+
+
+### function attach
+
+```cpp
+template <_Enumerator eBase,
 class... Args>
-static inline void CreateLink(
+static inline void attach(
     Args &&... args
 )
 ```
@@ -50,63 +74,89 @@ Creates a connection with the method and the enumerator.
 
 **Template Parameters**: 
 
-  * **eType** User defined enumeration key 
+  * **eBase** User defined enumeration key 
   * **Args** Templated std::tuple arguments 
 
 
-### function BreakLink
+### function detach
 
 ```cpp
-template <_Enumerator eType>
-static inline void BreakLink()
+template <_Enumerator eBase>
+static inline void detach()
 ```
 
 Breaks a connection between the method and the enumerator. 
 
 **Template Parameters**: 
 
-  * **eType** User defined enumeration key 
+  * **eBase** User defined enumeration key 
 
 
-### function Call
+### function execute
 
 ```cpp
-template <_Enumerator eType,
-class... Args>
-static inline auto Call(
+template <class ... Args>
+static inline void execute(
     Args &&... args
 )
 ```
 
-Helps to call a delegate by its ID. 
+Executes the delegate for the specified enumerator. 
 
 **Parameters**: 
 
-  * **args** arguments unpacked 
+  * **args** Delegate arguments 
 
 
 **Template Parameters**: 
 
-  * **eType** User defined enumeration key 
-  * **Args** Args Templated std::tuple arguments 
+  * **eEnum** User defined enumeration key 
+  * **Args** Templated std::tuple arguments 
 
 
-**Return**: auto 
+### function eval
 
---------------------------------------
+```cpp
+template <_Enumerator eBase,
+class... Args>
+static inline auto eval(
+    Args &&... args
+)
+```
 
-# Example
+Evaluates the delegate on the specified enumerator and returns the value. 
+
+**Parameters**: 
+
+  * **args** Delegate arguments 
+
+
+**Template Parameters**: 
+
+  * **eEnum** User defined enumeration key 
+  * **Args** Templated std::tuple arguments 
+
+
+**Return**: SignatureDesc<_Signature>::return_type auto [eval(Args&&... args)](Classes/struct_easy_delegate_1_1_____delegate_any_c_t.md#function-eval)
+
+-------------------------------
+
+
+# AnyCTExample
 
 
 
 
 
 ```cpp
-
-
+#include <iostream>
 #include "EasyDelegate.hpp"
 
 using namespace EasyDelegate;
+
+//    An important note. You cannot use TDelegateAny and TDelegateAnyCT at the 
+//    same time due to some technical problems. The same is the case with the 
+//    enumerator. When the problem is resolved, this will be indicated in the update.
 
 enum class EEnumerator
 {
@@ -114,10 +164,11 @@ enum class EEnumerator
     EBoolDelegate
 };
 
-DeclareDelegateFuncRuntime(EEnumerator, EEnumerator::EIntDelegate, int(int, int, bool))
-DeclareDelegateFuncRuntime(EEnumerator, EEnumerator::EBoolDelegate, bool(bool, bool))
+//This declarations should be in cpp file
+DeclareDelegateFuncCompileTime(EEnumerator, EEnumerator::EIntDelegate, int(int, int, bool))
+DeclareDelegateFuncCompileTime(EEnumerator, EEnumerator::EBoolDelegate, bool(bool, bool))
 
-int foo(int x, int y, bool ts)
+        int foo(int x, int y, bool ts)
 {
     return ts ? x : y;
 }
@@ -133,29 +184,30 @@ public:
 
 int main()
 {
-    TDelegateAny<EEnumerator> _delegates;                                          //Linker structure
+    //Attaching function to abstract global delegate container
+    TDelegateAnyCT<EEnumerator>::attach<EEnumerator::EIntDelegate>(&foo);
+    //Calling function
+    auto iresult = TDelegateAnyCT<EEnumerator>::eval<EEnumerator::EIntDelegate>(50, -50, false); 
+    TDelegateAnyCT<EEnumerator>::detach<EEnumerator::EIntDelegate>();
 
-    _delegates.CreateLink<EEnumerator::EIntDelegate>(&foo);              //Creating link to structure
-    auto iresult = _delegates.Call<EEnumerator::EIntDelegate>(50, -50, false);       //Calling function
-    _delegates.BreakLink<EEnumerator::EIntDelegate>();
-
+    //Class example
     Foo boo;
-    _delegates.CreateLink<EEnumerator::EBoolDelegate>(&boo, &Foo::foo);        //Same with classes
-    auto bresult = _delegates.Call<EEnumerator::EBoolDelegate>(true, true);
-    _delegates.BreakLink<EEnumerator::EBoolDelegate>();
+    //Attach class method to delegate container
+    TDelegateAnyCT<EEnumerator>::attach<EEnumerator::EBoolDelegate>(&boo, &Foo::foo);
+    auto bresult = TDelegateAnyCT<EEnumerator>::eval<EEnumerator::EBoolDelegate>(true, true);
+    TDelegateAnyCT<EEnumerator>::detach<EEnumerator::EBoolDelegate>();
 
-    _delegates.CreateLink<EEnumerator::EBoolDelegate>([&](bool b, bool n)
-    {
-        return boo.foo(b, n) || b;
+    //And with lambda function
+    TDelegateAnyCT<EEnumerator>::attach<EEnumerator::EBoolDelegate>([&](bool b, bool n)
+    { 
+        return boo.foo(b, n) || b; 
     });
 
-    auto lresult = _delegates.Call<EEnumerator::EBoolDelegate>(true, false);
-    _delegates.BreakLink<EEnumerator::EBoolDelegate>();
+    auto lresult = TDelegateAnyCT<EEnumerator>::eval<EEnumerator::EBoolDelegate>(true, false);
+    TDelegateAnyCT<EEnumerator>::detach<EEnumerator::EBoolDelegate>();
 
     std::cout << lresult << std::endl;
 
     return 0;
 }
 ```
-
-
