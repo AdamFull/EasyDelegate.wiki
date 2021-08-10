@@ -2,7 +2,7 @@
 
 
 
-Implementation of global compile-time delegates. Not working for now. 
+Implementation of global compile-time delegates. Not working for now.  [More...](#detailed-description)
 
 
 `#include <EasyDelegateAnyCTImpl.hpp>`
@@ -141,7 +141,6 @@ Evaluates the delegate on the specified enumerator and returns the value.
 
 -------------------------------
 
-
 # AnyCTExample
 
 
@@ -158,9 +157,10 @@ using namespace EasyDelegate;
 //    same time due to some technical problems. The same is the case with the 
 //    enumerator. When the problem is resolved, this will be indicated in the update.
 
+// If you want use multiple enums, start new enum with higher index
 enum class EEnumerator
 {
-    EIntDelegate,
+    EIntDelegate = 100,
     EBoolDelegate
 };
 
