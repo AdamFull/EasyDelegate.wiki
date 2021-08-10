@@ -2,7 +2,7 @@
 
 
 
-A container for creating delegates at the program execution stage. Allows you to add delegates with any signature, and make their further call. At the moment, it cannot be used together with TDelegateAnyCT and vice versa. 
+A container for creating delegates at the program execution stage. Allows you to add delegates with any signature, and make their further call. At the moment, it cannot be used together with TDelegateAnyCT and vice versa.  [More...](#detailed-description)
 
 
 `#include <EasyDelegateAnyImpl.hpp>`
@@ -11,7 +11,7 @@ A container for creating delegates at the program execution stage. Allows you to
 
 |                | Name           |
 | -------------- | -------------- |
-| template <_Enumerator eBase\> <br>void | **[attach](Classes/struct_easy_delegate_1_1_____delegate_any.md#function-attach)**([__Delegate](Classes/class_easy_delegate_1_1_____delegate.md)< typename [__DelegateTypeStore](Classes/struct_easy_delegate_1_1_____delegate_type_store.md)< [TakeStoreKey](Namespaces/namespace_easy_delegate.md#function-takestorekey)< _Enumerator >(eBase)>::signature > && _delegate)<br>Attaching existing delegate if signature is same.  |
+| template <_Enumerator eBase\> <br>void | **[attach](Classes/struct_easy_delegate_1_1_____delegate_any.md#function-attach)**([__Delegate](Classes/class_easy_delegate_1_1_____delegate.md)< typename [__DelegateTypeStore](Classes/struct_easy_delegate_1_1_____delegate_type_store.md)< [TakeStoreKey](Namespaces/namespace_easy_delegate.md#function-takestorekey)< _Enumerator, eBase >()>::signature > && _delegate)<br>Attaching existing delegate if signature is same.  |
 | template <_Enumerator eBase,class _LabbdaFunction \> <br>void | **[attach](Classes/struct_easy_delegate_1_1_____delegate_any.md#function-attach)**(_LabbdaFunction && lfunc)<br>Attaches the passed method to the user defined enumeration key.  |
 | template <_Enumerator eBase,class ... Args\> <br>void | **[attach](Classes/struct_easy_delegate_1_1_____delegate_any.md#function-attach)**(Args &&... args)<br>Attaches the passed method to the user defined enumeration key.  |
 | template <_Enumerator eBase\> <br>void | **[detach](Classes/struct_easy_delegate_1_1_____delegate_any.md#function-detach)**()<br>Detaching delegate.  |
@@ -40,7 +40,7 @@ A container for creating delegates at the program execution stage. Allows you to
 ```cpp
 template <_Enumerator eBase>
 inline void attach(
-    __Delegate< typename __DelegateTypeStore< TakeStoreKey< _Enumerator >(eBase)>::signature > && _delegate
+    __Delegate< typename __DelegateTypeStore< TakeStoreKey< _Enumerator, eBase >()>::signature > && _delegate
 )
 ```
 
@@ -183,7 +183,7 @@ using namespace EasyDelegate;
 //    same time due to some technical problems. The same is the case with the 
 //    enumerator. When the problem is resolved, this will be indicated in the update.
 
-//Your enumerator type
+// If you want use multiple enums, start new enum with higher index
 enum class EEnumerator
 {
     EIntDelegate,
@@ -238,6 +238,7 @@ int main()
     _delegates.attach<EEnumerator::EAnother>(std::move(AnotherDelegate));
 
     _delegates.execute<EEnumerator::EAnother>(1, 2);
+    _delegates.execute<EEnumerator::EAnother>(2, 1);
 
     //And lambda functions
     _delegates.attach<EEnumerator::EBoolDelegate>([&](bool b, bool n)
@@ -253,4 +254,3 @@ int main()
     return 0;
 }
 ```
-
